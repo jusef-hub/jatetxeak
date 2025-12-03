@@ -1,0 +1,22 @@
+<div class="container mt-4">
+    <!-- Tabla para mostrar los datos paginados -->
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>Localidad</th>
+                <th>Ver detalles</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of jatetxelist">
+                <td>{{ item.id}}</td>
+                <td>{{ item.documentName }}</td>
+                <td>{{ item.locality}}</td>
+                <td><a [routerLink]="['/restaurante', item.id]" class="btn btn-info">Ver Detalles</a></td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
