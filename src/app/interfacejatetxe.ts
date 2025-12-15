@@ -1,4 +1,4 @@
-export interface Interfacejatetxe {
+export interface Jatetxe {
     documentName:                string;
     documentDescription:         string;
     templateType:                string;

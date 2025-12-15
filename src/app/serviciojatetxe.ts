@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { Interfacejatetxe } from './interfacejatetxe';
+import { Jatetxe } from './interfacejatetxe';
 
 @Injectable({
   providedIn: 'root',
@@ -11,10 +11,10 @@ export class Serviciojatetxe {
   http: HttpClient = inject(HttpClient);
 
   getAllJatetxeak() {
-    return this.http.get<Interfacejatetxe[]>(this.url);
+    return this.http.get<Jatetxe[]>(this.url);
   }
 
   getJatetxeById(id: string) {
-    return this.http.get<Interfacejatetxe>(this.url+"/"+id);
+    return this.http.get<Jatetxe>(this.url+"/"+id);
   }
 }

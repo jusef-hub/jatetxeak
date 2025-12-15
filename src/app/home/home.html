@@ -1,3 +1,21 @@
+<p style="margin: 10px;">Jatetxe on bat: {{jatetxeOna?.documentName}}</p>
+<div style="margin: 10px;">
+  <input type="text" id="izenaBilatu"><input type="button" value="Buscar" (click)="bilatu()">
+</div>
+
+<p style="margin: 10px;">Hay {{jatetxelist.length}} restaurantes</p>
+
+<select name="filtLoc" id="filtLoc" style="margin: 10px;" (change)="filtroLocalidad($event)">
+    <option value="">-</option>
+    @for (item of jatetxelist; track $index) {
+        <option value="{{item.locality}}">{{item.locality}}</option>
+    }
+</select>
+<select name="filtTer" id="filtTer" style="margin: 10px;" (change)="filtroTerritorio($event)">
+    <option value="">-</option>
+    <option *ngFor="let item of uniqueTerritories" value="{{item}}">{{item}}</option>
+</select>
+
 <div class="container mt-4">
     <!-- Tabla para mostrar los datos paginados -->
     <table class="table table-bordered table-striped">
@@ -10,13 +28,14 @@
             </tr>
         </thead>
         <tbody>
-            <tr *ngFor="let item of jatetxelist">
-                <td>{{ item.id}}</td>
+            <tr *ngFor="let item of jatetxelistFiltered | paginate: { itemsPerPage: 10, currentPage: page }">
+                <td>{{ item.id }}</td>
                 <td>{{ item.documentName }}</td>
                 <td>{{ item.locality}}</td>
-                <td><a [routerLink]="['/restaurante', item.id]" class="btn btn-info">Ver Detalles</a></td>
+                <td><a href="https://www.google.com/maps/search/?api=1&query={{item.latitudelongitude}}" target="_blank" class="btn btn-info">Ver en mapa</a></td>
+                <td><a [routerLink]="['/details', item.id]" class="btn btn-info">Ver Detalles</a></td>
             </tr>
         </tbody>
     </table>
-
+    <pagination-controls (pageChange)="page = $event"></pagination-controls>
 </div>

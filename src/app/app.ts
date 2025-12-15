@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { Serviciojatetxe } from './serviciojatetxe';
-import { Interfacejatetxe } from './interfacejatetxe';
+import { Jatetxe } from './interfacejatetxe';
 
 @Component({
   selector: 'app-root',
@@ -12,7 +12,7 @@ import { Interfacejatetxe } from './interfacejatetxe';
 export class App {
   protected readonly title = signal('jatetxeak');
   nireservicio: Serviciojatetxe = inject(Serviciojatetxe);
-  jatetxelist:Interfacejatetxe[] = [];
+  jatetxelist: Jatetxe[] = [];
 
   constructor() {
     this.nireservicio.getAllJatetxeak().subscribe({

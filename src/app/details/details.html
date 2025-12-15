@@ -1,1 +1,7 @@
-<p>details works!</p>
+<div style="margin: 10px;">
+    <h3>{{jatetxe?.documentName}}</h3>
+    <p>Descripción: {{jatetxe?.documentDescription}}</p>
+    <p>Municipio: {{jatetxe?.locality}}</p>
+    <p>Teléfono: {{jatetxe?.phone}}</p>
+    <p>Webgunea: {{jatetxe?.web}} <button (click)="abrirPaginaWeb()">Abrir Página Web</button> o pulsando este enlace <a href="{{jatetxe?.web}}" target="_blank">Abrir Página Web</a></p>
+</div>
