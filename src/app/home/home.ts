@@ -16,7 +16,7 @@ export class Home {
   jatetxelist: Jatetxe[] = [];
   jatetxelistFiltered: Jatetxe[] = [];
   page: number = 1;
-  jatetxeOna?: Jatetxe; 
+  jatetxeOnaEuskadin?: Jatetxe; 
   
 
   constructor() {
@@ -25,7 +25,7 @@ export class Home {
         this.jatetxelist=value;
         this.jatetxelistFiltered = value;
         console.log(this.jatetxelist);
-        this.jatetxeOna = this.jatetxelist[Math.round(Math.random()*this.jatetxelist.length)];
+        this.jatetxeOnaEuskadin = this.jatetxelist[Math.round(Math.random()*this.jatetxelist.length)];
       },
       error:error => console.error("Errorea datuak lortzerakoan:", error),
       complete:() => console.log("Datuak lortuta.")
@@ -80,6 +80,9 @@ export class Home {
       error:error => console.error("Errorea datuak lortzerakoan:", error),
       complete:() => console.log("Datuak lortuta.")
     });
+  }
+  get uniqueLocalities(): string[] {
+    return Array.from(new Set(this.jatetxelist.map(item => item.locality)));
   }
   get uniqueTerritories(): string[] {
     return Array.from(new Set(this.jatetxelist.map(item => item.territory)));

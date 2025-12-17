@@ -1,16 +1,17 @@
-<p style="margin: 10px;">Jatetxe on bat: {{jatetxeOna?.documentName}}</p>
+<p style="margin: 10px;">Jatetxe on bat: {{jatetxeOnaEuskadin?.documentName}}</p>
 <div style="margin: 10px;">
   <input type="text" id="izenaBilatu"><input type="button" value="Buscar" (click)="bilatu()">
 </div>
 
 <p style="margin: 10px;">Hay {{jatetxelist.length}} restaurantes</p>
 
-<select name="filtLoc" id="filtLoc" style="margin: 10px;" (change)="filtroLocalidad($event)">
+<p style="display: inline;">Filtrar por localidad:</p>
+<select name="filtTer" id="filtTer" style="margin: 10px;" (change)="filtroTerritorio($event)">
     <option value="">-</option>
-    @for (item of jatetxelist; track $index) {
-        <option value="{{item.locality}}">{{item.locality}}</option>
-    }
+    <option *ngFor="let item of uniqueLocalities" value="{{item}}">{{item}}</option>
 </select>
+<br>
+<p style="display: inline;">Fitrar por territorio:</p>
 <select name="filtTer" id="filtTer" style="margin: 10px;" (change)="filtroTerritorio($event)">
     <option value="">-</option>
     <option *ngFor="let item of uniqueTerritories" value="{{item}}">{{item}}</option>
@@ -24,6 +25,7 @@
                 <th>Id</th>
                 <th>Nombre</th>
                 <th>Localidad</th>
+                <th>Ver en mapa</th>
                 <th>Ver detalles</th>
             </tr>
         </thead>
